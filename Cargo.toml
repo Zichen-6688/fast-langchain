@@ -10,7 +10,7 @@ name = "_fast_langchain"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = { version = "0.30", features = ["extension-module", "macros"] }
+pyo3 = { version = "0.30", features = ["extension-module", "macros", "abi3-py310"] }
 serde_json = "1"
 regex = "1"
 uuid = { version = "1", features = ["v4"] }

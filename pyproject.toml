@@ -7,7 +7,7 @@ name = "fast-langchain"
 version = "0.1.0"
 description = "LangChain-compatible core primitives implemented in Rust."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
 

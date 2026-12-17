@@ -110,7 +110,13 @@ fast-langchain/
 
 ## 安装与构建
 
-需要 Rust 工具链和 Python 3.9+。
+从 PyPI 安装（Windows / macOS / Linux，Python 3.10+，提供 abi3 预编译 wheel）：
+
+```bash
+pip install fast-langchain
+```
+
+从源码构建需要 Rust 工具链和 Python 3.10+。
 
 开发安装（在 `fast-langchain/` 目录下）：
 
