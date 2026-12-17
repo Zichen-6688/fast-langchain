@@ -4,12 +4,19 @@ build-backend = "maturin"
 
 [project]
 name = "fast-langchain"
-version = "0.1.0"
+version = "0.1.1"
 description = "LangChain-compatible core primitives implemented in Rust."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Zichen-6688/fast-langchain"
+Repository = "https://github.com/Zichen-6688/fast-langchain"
+Source = "https://github.com/Zichen-6688/fast-langchain"
+"Bug Tracker" = "https://github.com/Zichen-6688/fast-langchain/issues"
+"Documentation" = "https://github.com/Zichen-6688/fast-langchain#readme"
 
 [tool.maturin]
 python-source = "python"

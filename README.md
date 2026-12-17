@@ -1,5 +1,7 @@
 # fast-langchain
 
+GitHub 开源仓库：<https://github.com/Zichen-6688/fast-langchain>
+
 用 Rust 实现核心逻辑、保持 LangChain 原有 Python API 调用方式的兼容库。目标是在不改变用户代码写法的前提下，提升运行速度并降低 CPU 与内存占用。
 
 迁移只需一行：
