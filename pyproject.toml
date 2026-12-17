@@ -1,0 +1,17 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "fast-langchain"
+version = "0.1.0"
+description = "LangChain-compatible core primitives implemented in Rust."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.maturin]
+python-source = "python"
+module-name = "fast_langchain._fast_langchain"
+features = ["pyo3/extension-module"]

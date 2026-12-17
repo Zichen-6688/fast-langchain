@@ -1,0 +1,23 @@
+[package]
+name = "fast-langchain"
+version = "0.1.0"
+edition = "2021"
+description = "Rust implementation of LangChain core primitives, exposed to Python."
+license = "MIT"
+
+[lib]
+name = "_fast_langchain"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "macros"] }
+serde_json = "1"
+regex = "1"
+uuid = { version = "1", features = ["v4"] }
+pyo3-async-runtimes = { version = "0.30", features = ["tokio-runtime", "tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
