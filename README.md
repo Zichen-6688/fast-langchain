@@ -78,7 +78,7 @@ from fast_langchain.schema import Document
 ```bash
 .venv/Scripts/python -m pip install langchain-core langchain-text-splitters numpy psutil
 .venv/Scripts/python benchmarks/bench.py --all --trials 4
-.venv/Scripts/python benchmarks/plot.py   # 重新生成 https://raw.githubusercontent.com/Zichen-6688/fast-langchain/main/docs/benchmark_speedup.png 和 https://raw.githubusercontent.com/Zichen-6688/fast-langchain/main/docs/benchmark_memory.png
+.venv/Scripts/python benchmarks/plot.py   # 重新生成 docs 下的两张基准图
 ```
 
 基准脚本与原始汇总数据位于 `benchmarks/bench.py`、`benchmarks/results.json` 和 `benchmarks/plot.py`。
