@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "fast_langchain": "0.1.0 (release)",
+    "langchain_core": "1.9.5",
+    "langchain_text_splitters": "1.2.0",
+    "numpy": true,
+    "trials": 4
+  },
+  "baseline_rss_mb_median": {
+    "langchain": 70.1,
+    "fast": 22.2
+  },
+  "workloads": {
+    "messages_create": {
+      "label": "Messages create (40k)",
+      "langchain": {"wall_s": 0.2052, "cpu_s": 0.2031, "peak_rss_mb": 69.7, "peak_delta_mb": 0.02},
+      "fast": {"wall_s": 0.0523, "cpu_s": 0.0469, "peak_rss_mb": 22.1, "peak_delta_mb": 0.03}
+    },
+    "message_to_dict": {
+      "label": "message_to_dict (20k)",
+      "langchain": {"wall_s": 0.0251, "cpu_s": 0.0234, "peak_rss_mb": 69.8, "peak_delta_mb": 0.03},
+      "fast": {"wall_s": 0.0140, "cpu_s": 0.0156, "peak_rss_mb": 22.2, "peak_delta_mb": 0.03}
+    },
+    "prompt_format": {
+      "label": "PromptTemplate.format (30k)",
+      "langchain": {"wall_s": 0.1162, "cpu_s": 0.1172, "peak_rss_mb": 71.4, "peak_delta_mb": 0.01},
+      "fast": {"wall_s": 0.0755, "cpu_s": 0.0781, "peak_rss_mb": 22.2, "peak_delta_mb": 0.03}
+    },
+    "chat_prompt_format": {
+      "label": "ChatPromptTemplate.invoke (15k)",
+      "langchain": {"wall_s": 1.6076, "cpu_s": 1.5938, "peak_rss_mb": 73.0, "peak_delta_mb": 0.02},
+      "fast": {"wall_s": 0.1110, "cpu_s": 0.1094, "peak_rss_mb": 22.6, "peak_delta_mb": 0.03}
+    },
+    "runnable_chain": {
+      "label": "Prompt | Lambda | Parser (20k)",
+      "langchain": {"wall_s": 6.0417, "cpu_s": 5.9531, "peak_rss_mb": 72.4, "peak_delta_mb": 0.08},
+      "fast": {"wall_s": 0.0721, "cpu_s": 0.0703, "peak_rss_mb": 23.7, "peak_delta_mb": 0.04}
+    },
+    "runnable_parallel_batch": {
+      "label": "RunnableParallel.batch (6k x 3)",
+      "langchain": {"wall_s": 5.2281, "cpu_s": 6.2578, "peak_rss_mb": 91.1, "peak_delta_mb": 4.50},
+      "fast": {"wall_s": 0.0170, "cpu_s": 0.0156, "peak_rss_mb": 27.7, "peak_delta_mb": 0.03}
+    },
+    "output_parse_json": {
+      "label": "JsonOutputParser.parse (30k)",
+      "langchain": {"wall_s": 0.1602, "cpu_s": 0.1562, "peak_rss_mb": 70.3, "peak_delta_mb": 0.03},
+      "fast": {"wall_s": 0.0419, "cpu_s": 0.0469, "peak_rss_mb": 22.1, "peak_delta_mb": 0.03}
+    },
+    "output_parse_pydantic": {
+      "label": "PydanticOutputParser (8k)",
+      "langchain": {"wall_s": 0.0526, "cpu_s": 0.0469, "peak_rss_mb": 70.1, "peak_delta_mb": 0.02},
+      "fast": {"wall_s": 0.0185, "cpu_s": 0.0156, "peak_rss_mb": 31.8, "peak_delta_mb": 0.03}
+    },
+    "text_split": {
+      "label": "RecursiveTextSplitter (25 x 50KB)",
+      "langchain": {"wall_s": 0.1371, "cpu_s": 0.1406, "peak_rss_mb": 70.5, "peak_delta_mb": 0.02},
+      "fast": {"wall_s": 0.0672, "cpu_s": 0.0625, "peak_rss_mb": 23.4, "peak_delta_mb": 0.05}
+    },
+    "vector_add": {
+      "label": "VectorStore.add_texts (1.2k)",
+      "langchain": {"wall_s": 0.0174, "cpu_s": 0.0156, "peak_rss_mb": 74.8, "peak_delta_mb": 0.17},
+      "fast": {"wall_s": 0.0176, "cpu_s": 0.0156, "peak_rss_mb": 26.9, "peak_delta_mb": 0.07}
+    },
+    "vector_search": {
+      "label": "VectorStore.search (120 x k=5)",
+      "langchain": {"wall_s": 0.3636, "cpu_s": 0.3672, "peak_rss_mb": 75.4, "peak_delta_mb": 0.70},
+      "fast": {"wall_s": 0.0116, "cpu_s": 0.0156, "peak_rss_mb": 26.1, "peak_delta_mb": 0.03}
+    }
+  }
+}

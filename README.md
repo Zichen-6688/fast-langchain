@@ -47,6 +47,40 @@ from fast_langchain.schema import Document
 
 尚未覆盖完整 LangChain 的高层 Chain、Agent、LLM/ChatModel 供应商集成及回调体系；这些模块仍可通过 `langchain/` 原库使用。后续可按相同模式继续把热点模块下沉到 Rust。
 
+## 性能基准
+
+![fast-langchain vs langchain benchmark](docs/benchmark.png)
+
+测试环境：Windows、Python 3.12、`fast_langchain 0.1.0`（release 构建）、`langchain-core 1.9.5`、`langchain-text-splitters 1.2.0`，已安装 `numpy`。每个（实现，工作负载）组合在独立子进程中执行，预热后正式运行 4 次取中位数；两种实现运行同一套业务代码（仅调整导入），输出摘要校验一致。
+
+| 工作负载 | langchain 耗时 | fast 耗时 | 提速 | langchain CPU | fast CPU | langchain 峰值 RSS | fast 峰值 RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 消息创建 4 万条 | 0.2052s | 0.0523s | **3.92x** | 0.203s | 0.047s | 69.7 MB | 22.1 MB |
+| `message_to_dict` 2 万次 | 0.0251s | 0.0140s | **1.79x** | 0.023s | 0.016s | 69.8 MB | 22.2 MB |
+| `PromptTemplate.format` 3 万次 | 0.1162s | 0.0755s | **1.54x** | 0.117s | 0.078s | 71.4 MB | 22.2 MB |
+| `ChatPromptTemplate.invoke` 1.5 万次 | 1.6076s | 0.1110s | **14.48x** | 1.594s | 0.109s | 73.0 MB | 22.6 MB |
+| `PromptTemplate \| Lambda \| StrOutputParser` 2 万次 | 6.0417s | 0.0721s | **83.83x** | 5.953s | 0.070s | 72.4 MB | 23.7 MB |
+| `RunnableParallel.batch` 6000 项 × 3 分支 | 5.2281s | 0.0170s | **306.81x** | 6.258s | 0.016s | 91.1 MB | 27.7 MB |
+| `JsonOutputParser.parse` 3 万次 | 0.1602s | 0.0419s | **3.82x** | 0.156s | 0.047s | 70.3 MB | 22.1 MB |
+| `PydanticOutputParser.parse` 8000 次 | 0.0526s | 0.0185s | **2.84x** | 0.047s | 0.016s | 70.1 MB | 31.8 MB |
+| `RecursiveCharacterTextSplitter` 25 次 | 0.1371s | 0.0672s | **2.04x** | 0.141s | 0.063s | 70.5 MB | 23.4 MB |
+| `InMemoryVectorStore.add_texts` 1200 条 | 0.0174s | 0.0176s | **0.99x** | 0.016s | 0.016s | 74.8 MB | 26.9 MB |
+| `InMemoryVectorStore.similarity_search` 120 次 k=5 | 0.3636s | 0.0116s | **31.26x** | 0.367s | 0.016s | 75.4 MB | 26.1 MB |
+
+- 导入并完成初始化的基线 RSS 中位数：langchain 约 **70.1 MB**，fast_langchain 约 **22.2 MB**，降低约 **68%**。
+- 计算和调度密集型路径提速显著：Runnable 链与并行批处理约 84x–307x，聊天提示模板约 14x，向量检索约 31x，消息与解析类约 1.5x–4x。
+- `vector_add` 基本持平，因为嵌入向量由测试中的 Python `FakeEmbeddings` 生成，耗时主要花在 Python 回调上。
+
+复现：
+
+```bash
+.venv/Scripts/python -m pip install langchain-core langchain-text-splitters numpy psutil
+.venv/Scripts/python benchmarks/bench.py --all --trials 4
+.venv/Scripts/python benchmarks/plot.py   # 重新生成 docs/benchmark.png
+```
+
+基准脚本与原始汇总数据位于 `benchmarks/bench.py`、`benchmarks/results.json` 和 `benchmarks/plot.py`。
+
 ## 目录结构
 
 ```text
@@ -67,6 +101,8 @@ fast-langchain/
 │   └── exceptions.rs
 ├── python/fast_langchain/   # Python 薄壳（重导出与少量兼容辅助）
 │   └── schema/              # 兼容导入路径
+├── benchmarks/              # 基准测试脚本、结果数据与绘图
+├── docs/                    # 文档图片（基准图表）
 └── tests/                   # pytest 用例
 ```
 
