@@ -49,7 +49,9 @@ from fast_langchain.schema import Document
 
 ## 性能基准
 
-![fast-langchain vs langchain benchmark](docs/benchmark.png)
+![运行速度对比](docs/benchmark_speedup.png)
+
+![峰值内存占用对比](docs/benchmark_memory.png)
 
 测试环境：Windows、Python 3.12、`fast_langchain 0.1.0`（release 构建）、`langchain-core 1.9.5`、`langchain-text-splitters 1.2.0`，已安装 `numpy`。每个（实现，工作负载）组合在独立子进程中执行，预热后正式运行 4 次取中位数；两种实现运行同一套业务代码（仅调整导入），输出摘要校验一致。
 
@@ -76,7 +78,7 @@ from fast_langchain.schema import Document
 ```bash
 .venv/Scripts/python -m pip install langchain-core langchain-text-splitters numpy psutil
 .venv/Scripts/python benchmarks/bench.py --all --trials 4
-.venv/Scripts/python benchmarks/plot.py   # 重新生成 docs/benchmark.png
+.venv/Scripts/python benchmarks/plot.py   # 重新生成 docs/benchmark_speedup.png 和 docs/benchmark_memory.png
 ```
 
 基准脚本与原始汇总数据位于 `benchmarks/bench.py`、`benchmarks/results.json` 和 `benchmarks/plot.py`。
